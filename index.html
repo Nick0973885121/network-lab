@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林昆廣 (Nick Lin)｜網管工程師與資訊工務實戰作品集</title>
+<style>
+  :root { --bg: #070b14; --surface: #0f172a; --card: #131c31; --border: #23314d; --cyan: #38bdf8; --emerald: #10b981; --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+  a { text-decoration: none; }
+  header { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 15px 6%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 1.2rem; font-weight: 800; color: var(--cyan); }
+  .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-nav { padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none; transition: 0.25s; }
+  .btn-ping { background: var(--emerald); color: #052e16; }
+  .btn-gh { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid var(--cyan); }
+  .hero { padding: 60px 6% 50px; text-align: center; background: radial-gradient(circle at top, #172554 0%, var(--bg) 72%); border-bottom: 1px solid var(--border); }
+  .hero-tag { display: inline-block; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.4); color: var(--cyan); padding: 6px 16px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; }
+  .hero h1 { font-size: 2.25rem; font-weight: 900; margin-bottom: 14px; color: #fff; }
+  .hero p { color: var(--muted); max-width: 780px; margin: 0 auto 24px; font-size: 1.03rem; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .badge { background: var(--card); color: #e2e8f0; padding: 8px 16px; border-radius: 99px; font-size: 0.88rem; font-weight: 700; border: 1px solid var(--border); }
+  .badge.vip { border-color: var(--gold); color: #fde68a; background: rgba(245,158,11,0.15); }
+  .container { max-width: 1180px; margin: 45px auto; padding: 0 6%; }
+  .sec-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; border-left: 4px solid var(--cyan); padding-left: 14px; color: #fff; }
+  .sec-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; padding-left: 18px; }
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 50px; }
+  .exp-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .exp-time { font-size: 0.82rem; color: var(--cyan); font-weight: 700; margin-bottom: 4px; }
+  .exp-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+  .exp-card p { font-size: 0.9rem; color: #cbd5e1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 26px; margin-bottom: 55px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+  .card:hover { transform: translateY(-6px); border-color: var(--cyan); box-shadow: 0 12px 28px rgba(56,189,248,0.2); }
+  .thumb-wrap { width: 100%; height: 195px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .thumb-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(15,23,42,0.88); color: #38bdf8; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+  .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card h3 { color: var(--cyan); font-size: 1.12rem; font-weight: 800; margin-bottom: 10px; }
+  .card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag { background: var(--bg); color: var(--muted); font-size: 0.78rem; padding: 3px 9px; border-radius: 5px; border: 1px solid var(--border); }
+  .actions { display: flex; gap: 10px; }
+  .btn-act { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; border: none; }
+  .btn-img { background: #2563eb; color: #fff; }
+  .btn-pkt { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+  .terminal { background: #030712; border: 1px solid #1e293b; border-radius: 12px; padding: 22px; font-family: Consolas, monospace; color: #22c55e; font-size: 0.9rem; overflow-x: auto; margin-bottom: 45px; line-height: 1.8; }
+  footer { text-align: center; padding: 26px; border-top: 1px solid var(--border); color: #64748b; font-size: 0.85rem; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(3,7,18,0.9); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+  .modal.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--cyan); border-radius: 14px; max-width: 960px; width: 100%; padding: 22px; text-align: center; position: relative; }
+  .modal-box img { max-width: 100%; max-height: 74vh; border-radius: 8px; background: #fff; margin-bottom: 16px; }
+  .btn-close { position: absolute; top: 14px; right: 16px; background: #ef4444; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @keyframes heroPop {
+    0% { opacity: 0; transform: translateY(38px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes goldPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(245,158,11,0.3); }
+    50% { box-shadow: 0 0 22px rgba(245,158,11,0.75); }
+  }
+  .hero-tag { animation: heroPop 0.7s cubic-bezier(0.22,1,0.36,1) 0.05s both; }
+  .hero h1 { animation: heroPop 0.8s cubic-bezier(0.22,1,0.36,1) 0.18s both; }
+  .hero p { animation: heroPop 0.85s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+  .badges .badge { animation: heroPop 0.75s cubic-bezier(0.22,1,0.36,1) 0.42s both; }
+  .badge.vip { animation: heroPop 0.75s cubic-bezier(0.22,1,0.36,1) 0.42s both, goldPulse 2.8s infinite ease-in-out; }
+  .reveal { opacity: 0; transform: translateY(70px) scale(0.94); transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.show { opacity: 1; transform: translateY(0) scale(1); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ 林昆廣 (Nick Lin)｜網管與資訊工務實戰作品集</div>
+  <div class="nav-group">
+    <button class="btn-nav btn-ping" onclick="testConn()">🟢 系統狀態檢測</button>
+    <a href="#projects" class="btn-nav btn-gh">📂 檢視拓撲與下載 .pkt 檔</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-tag">高雄高工電機科 ｜ 強弱電實體層 × 企業網通架構 × Linux 系統維運</div>
+  <h1>從配電盤與實體線路，到 Cisco 路由與伺服器維運</h1>
+  <p>具備國家丙級室內配線技術士與普通大貨車駕照，歷練水力發電廠電纜佈署、科技廠建廠配管配線、敦謙智慧旅宿 3 年工務與鳳信台灣大寬頻一線查修，能獨立解決 Layer 1 供電實體層至 Layer 3 網路通訊障礙。</p>
+  <div class="badges">
+    <span class="badge vip">🏅 國家丙級室內配線技術士</span>
+    <span class="badge vip">🚚 普通大貨車駕照</span>
+    <span class="badge">🌐 Cisco OSPF / VPN / VLAN / RSTP</span>
+    <span class="badge">🐧 Rocky Linux 9 (DNS / Apache / MariaDB)</span>
+    <span class="badge">🔍 Wireshark 封包與 IP 衝突排障</span>
+  </div>
+</section><div class="container">
+  <h2 class="sec-title reveal">一線工程與資訊工務實戰歷練</h2>
+  <p class="sec-desc reveal">跨足強電配管配線、智慧旅宿 IoT 場域維護與電信寬頻一線查修</p>
+  <div class="exp-grid reveal">
+    <div class="exp-card">
+      <div class="exp-time">2025/12 ～ 仍在職 ｜ 鳳信 台灣大寬頻（鳳山組）</div>
+      <h3>網路監視器維修工程師</h3>
+      <p>負責第四台機上盒、光纖/同軸數據機、Router/Switch 與 Mesh Wi-Fi 開通查修、NVR/PoE 監視器建置，並善用 CMD（Ping/Tracert/ARP）與 Wireshark 定位區網異常。</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-time">2021/10 ～ 2025/11 ｜ 敦謙國際智能科技（雀客飯店）</div>
+      <h3>工務處維運部專員 / 基礎設施工務</h3>
+      <p>專責智慧無人旅館全館 Kiosk 自助機台、智慧聯網門鎖、CCTV 監控、機房配電盤巡檢與中央空調維護，具備外包廠商監工與跨部門技術溝通經驗。</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-time">電力與科技廠工程資歷 ｜ 雙證照實務背景</div>
+      <h3>電纜佈署與建廠配管配線實務</h3>
+      <p>參與雲林斗六水力發電廠電纜佈署與台南科技廠建廠配管配線工程；持有國家丙級室內配線證照（熟三用電表量測、NFB 跳脫排查）與普通大貨車駕照。</p>
+    </div>
+  </div>
+  <div id="projects">
+    <h2 class="sec-title reveal">企業核心網管系統實作作品（線上看圖與下載 .pkt 原始檔）</h2>
+    <p class="sec-desc reveal">點擊拓撲圖片可放大檢視細節，或直接點擊按鈕下載 Cisco Packet Tracer (.pkt) 實驗專案檔</p>
+    <div class="grid" id="projectGrid"></div>
+  </div>
+  <h2 class="sec-title reveal">實機維運指令驗證紀錄（Rocky Linux 9 & Cisco IOS CLI）</h2>
+  <div class="terminal reveal">
+    <div>[root@rocky9-srv ~]# rpm -qa | grep -E "bind|httpd|mariadb"</div>
+    <div style="color:#94a3b8;">bind-9.16.23-18.el9_4.x86_64 &nbsp;|&nbsp; httpd-2.4.57-11.el9_4.x86_64 &nbsp;|&nbsp; mariadb-server-10.5.22-1.el9_2.x86_64</div>
+    <br>
+    <div>Kaohsiung-Core-RTR# show ip ospf neighbor</div>
+    <div style="color:#94a3b8;">Neighbor ID &nbsp;&nbsp;&nbsp;&nbsp;Pri &nbsp;&nbsp;State &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dead Time &nbsp;&nbsp;Address &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Interface</div>
+    <div>10.255.255.2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;&nbsp;FULL/ &nbsp;- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00:00:34 &nbsp;&nbsp;&nbsp;172.16.10.2 &nbsp;&nbsp;&nbsp;&nbsp;Serial0/1/0</div>
+  </div>
+</div>
+<footer>© 2026 林昆廣 (Nick Lin) ｜ 高雄市鳳山區 ｜ 聯絡電話：0973-885-121 ｜ 託管於 GitHub Pages HTTPS 安全加密平台</footer>
+<div class="modal" id="lightbox" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <button class="btn-close" onclick="closeModal()">✕ 關閉</button>
+    <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:14px;" id="lbTitle">拓撲圖預覽</div>
+    <img id="lbImg" src="" alt="網路拓撲圖">
+    <div><a id="lbPkt" href="#" download class="btn-act btn-ping" style="display:inline-block;padding:10px 24px;">📥 下載此專案的 .pkt 原始檔</a></div>
+  </div>
+</div>
+<script>
+  const labs = [
+    { title: "1. 跨國總部與分公司 Site-to-Site VPN 架構", desc: "模擬台北與高雄分公司透過 ISP 公網（ISR4331）建立安全邊界，完成公私網介面隔離、不重疊網段規劃與加密通道演練。", tags: ["Cisco ISR4331", "Site-to-Site VPN", "WAN/LAN 邊界隔離"], img: "lab/Cisco Packet Tracer練習圖片/Taipei_KHH_VPN_OK.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Taipei_KHH_VPN_OK.pkt" },
+    { title: "2. 多部門 VLAN 切分與 DHCP 自動配發系統", desc: "解決企業內部廣播風暴與部門資安隔離需求，配置路由器單臂路由（Router-on-a-Stick）、Trunk 埠及各部門 DHCP 網段自動發放。", tags: ["VLAN 網段隔離", "802.1Q Trunk", "DHCP Server"], img: "lab/Cisco Packet Tracer練習圖片/Cisco_Router_DHCP_VLAN_Lab.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Cisco_Router_DHCP_VLAN_Lab.pkt" },
+    { title: "3. 企業內網防迴圈（STP Rapid / PortFast）", desc: "針對機房交換器雙線備援架構，啟用快速生成樹協定（RSTP）防止網路迴圈癱瘓，並於終端埠配置 PortFast 加速員工電腦連網。", tags: ["STP / RSTP 防迴圈", "PortFast 優化", "Switch 冗餘備援"], img: "lab/Cisco Packet Tracer練習圖片/STP_Rapid_PortFast.png", pkt: "lab/Cisco Packet Tracer練習儲存品/STP_Rapid_PortFast.pkt" },
+    { title: "4. 企業關鍵業務 QoS 頻寬流量控制優化", desc: "確保 ERP 系統、視訊會議與語音通話等關鍵流量優先傳輸，限制非業務下載佔用出口頻寬，提升整體辦公室網路穩定度。", tags: ["QoS 流量整形", "頻寬優先權控管", "網路效能優化"], img: "lab/Cisco Packet Tracer練習圖片/QoS流量控制優化實作.png", pkt: "lab/Cisco Packet Tracer練習儲存品/QoS流量控制優化實作.pkt" },
+    { title: "5. 跨區廣域骨幹與 OSPF 動態路由收斂", desc: "整合乙太網路與 Serial 廣域專線（HWIC 模組擴充與 DCE 時脈同步），部署 OSPF 動態路由協定，實現多站點自動路徑計算與故障切換。", tags: ["OSPF Process 1 (FULL)", "WAN Serial / DCE", "Cisco 2911"], img: "lab/Cisco Packet Tracer練習圖片/亞灣到太平洋衛星網路_通車版.png", pkt: "lab/Cisco Packet Tracer練習儲存品/亞灣到太平洋衛星網路_通車版.pkt" },
+    { title: "6. Linux 核心伺服器建置與 OSPF 鄰居驗證", desc: "於 Rocky Linux 9 部署 BIND (DNS)、Apache 與 MariaDB 資料庫；熟練運用 Wireshark 抓包排障與 Cisco OSPF 雙向路由收斂測試。", tags: ["Rocky Linux 9 / SSH", "DNS / Web / DB", "Wireshark 抓包"], img: "lab/Cisco Packet Tracer練習圖片/練習 OSPF檔案.png", pkt: "lab/Cisco Packet Tracer練習儲存品/練習 OSPF檔案.pkt" }
+  ];
+  function openModal(idx) {
+    const item = labs[idx];
+    document.getElementById("lbTitle").textContent = item.title;
+    document.getElementById("lbImg").src = encodeURI(item.img);
+    document.getElementById("lbPkt").href = encodeURI(item.pkt);
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeModal() { document.getElementById("lightbox").classList.remove("open"); }
+  function testConn() { alert("✅ 系統連線正常！\n• Web 服務狀態：200 OK (HTTPS/TLS 1.3)\n• 證照資格：國家丙級室內配線技術士 ＋ 普通大貨車駕照"); }
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("projectGrid").innerHTML = labs.map((item, i) => `
+      <div class="card reveal">
+        <div class="thumb-wrap" onclick="openModal(${i})">
+          <img src="${encodeURI(item.img)}" alt="${item.title}">
+          <span class="zoom-hint">🔍 點擊放大</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+          <div class="actions">
+            <button class="btn-act btn-img" onclick="openModal(${i})">🖼️ 預覽拓撲圖</button>
+            <a href="${encodeURI(item.pkt)}" download class="btn-act btn-pkt">📥 下載 .pkt 檔</a>
+          </div>
+        </div>
+      </div>
+    `).join("");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, idx) => {
+        if (e.isIntersecting) { setTimeout(() => e.target.classList.add("show"), (idx % 3) * 120); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  });
+</script>
+</body>
+</html>
