@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -74,7 +74,7 @@
   <div class="logo">⚡ 林昆廣 (Nick Lin)｜網管與資訊工務實戰作品集</div>
   <div class="nav-group">
     <button class="btn-nav btn-ping" onclick="testConn()">🟢 系統狀態檢測</button>
-    <a href="#projects" class="btn-nav btn-gh">📂 檢視拓撲與下載 .pkt 檔</a>
+    <a href="#projects" class="btn-nav btn-gh">📂 檢視拓撲與下載專案檔</a>
   </div>
 </header>
 <section class="hero">
@@ -130,11 +130,12 @@
     <button class="btn-close" onclick="closeModal()">✕ 關閉</button>
     <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:14px;" id="lbTitle">拓撲圖預覽</div>
     <img id="lbImg" src="" alt="網路拓撲圖">
-    <div><a id="lbPkt" href="#" download class="btn-act btn-ping" style="display:inline-block;padding:10px 24px;">📥 下載此專案的 .pkt 原始檔</a></div>
+    <div><a id="lbPkt" href="#" download class="btn-act btn-ping" style="display:inline-block;padding:10px 24px;">📥 下載此專案原始檔 / 階梯圖</a></div>
   </div>
 </div>
 <script>
   const labs = [
+    { title: "0. 永宏 PLC 階梯圖控制（自保持與 Timer 延遲啟動）", desc: "使用永宏 WinProladder 編寫工業控制邏輯，整合啟動/停止自保持（M0）與 0.01s 計時器（T0, PV=500），實現馬達（Y0）延遲 5 秒自動啟動與模擬監控。", tags: ["永宏 Fatek PLC", "WinProladder 階梯圖", "Timer 延遲控制"], img: "Fatek_PLC_Timer_Lab.png", pkt: "Fatek_PLC_Timer_Lab.png" },
     { title: "1. 跨國總部與分公司 Site-to-Site VPN 架構", desc: "模擬台北與高雄分公司透過 ISP 公網（ISR4331）建立安全邊界，完成公私網介面隔離、不重疊網段規劃與加密通道演練。", tags: ["Cisco ISR4331", "Site-to-Site VPN", "WAN/LAN 邊界隔離"], img: "lab/Cisco Packet Tracer練習圖片/Taipei_KHH_VPN_OK.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Taipei_KHH_VPN_OK.pkt" },
     { title: "2. 多部門 VLAN 切分與 DHCP 自動配發系統", desc: "解決企業內部廣播風暴與部門資安隔離需求，配置路由器單臂路由（Router-on-a-Stick）、Trunk 埠及各部門 DHCP 網段自動發放。", tags: ["VLAN 網段隔離", "802.1Q Trunk", "DHCP Server"], img: "lab/Cisco Packet Tracer練習圖片/Cisco_Router_DHCP_VLAN_Lab.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Cisco_Router_DHCP_VLAN_Lab.pkt" },
     { title: "3. 企業內網防迴圈（STP Rapid / PortFast）", desc: "針對機房交換器雙線備援架構，啟用快速生成樹協定（RSTP）防止網路迴圈癱瘓，並於終端埠配置 PortFast 加速員工電腦連網。", tags: ["STP / RSTP 防迴圈", "PortFast 優化", "Switch 冗餘備援"], img: "lab/Cisco Packet Tracer練習圖片/STP_Rapid_PortFast.png", pkt: "lab/Cisco Packet Tracer練習儲存品/STP_Rapid_PortFast.pkt" },
@@ -166,7 +167,7 @@
           </div>
           <div class="actions">
             <button class="btn-act btn-img" onclick="openModal(${i})">🖼️ 預覽拓撲圖</button>
-            <a href="${encodeURI(item.pkt)}" download class="btn-act btn-pkt">📥 下載 .pkt 檔</a>
+            <a href="${encodeURI(item.pkt)}" download class="btn-act btn-pkt">📥 下載專案檔</a>
           </div>
         </div>
       </div>
