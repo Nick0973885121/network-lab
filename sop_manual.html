@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='UTF-8'><title>廠區第一線工程師_彩色問答大字版</title><style>
+body{font-family:"Microsoft JhengHei",sans-serif;background:#eef2f6;color:#1e293b;font-size:16px;line-height:1.7;padding:20px}
+.box{max-width:960px;margin:auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{color:#0f172a;border-bottom:4px solid #1d4ed8;padding-bottom:10px;font-size:18px}
+.rule{background:#fef3c7;border-left:6px solid #d97706;padding:12px 16px;font-weight:bold;color:#92400e;margin-bottom:24px}
+h2{background:linear-gradient(90deg,#1e3a8a,#2563eb);color:#fff;padding:10px 16px;border-radius:8px;font-size:18px;margin-top:30px}
+.qa{border:2px solid #cbd5e1;border-radius:10px;padding:18px 22px;margin-bottom:20px}
+.q{font-weight:bold;color:#1e3a8a;border-bottom:2px dashed #93c5fd;padding-bottom:8px;margin-bottom:12px;font-size:17px}
+.badge{background:#1d4ed8;color:#fff;padding:2px 8px;border-radius:5px;margin-right:8px}
+code{background:#0f172a;color:#38bdf8;border:1px solid #0284c7;padding:2px 8px;border-radius:5px;font-family:Consolas,monospace;font-weight:bold}
+pre{background:#0f172a;color:#38bdf8;border:2px solid #0284c7;padding:14px;border-radius:8px;font-family:Consolas,monospace;font-weight:bold;font-size:16px}
+.r{background:#fee2e2;color:#dc2626;font-weight:bold;padding:1px 6px;border-radius:4px}
+.y{background:#fef3c7;color:#b45309;font-weight:bold;padding:1px 6px;border-radius:4px}
+.g{background:#dcfce7;color:#15803d;font-weight:bold;padding:1px 6px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th{background:#1e40af;color:#fff;padding:10px;border:1px solid #1e3a8a;text-align:left}
+td{padding:10px;border:1px solid #cbd5e1;vertical-align:top}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;padding:0}.box{box-shadow:none}.qa{break-inside:avoid}}
+</style></head><body><div class="box">
+<h1>廠區第一線工程師：現場斷網排修完全手冊（彩色問答大字版）</h1>
+<div class="rule">一線守則：「只查不改、照規回報」── 瞄圖示看燈號 ➔ 查網卡軟硬體 ➔ 抓 169.254 ➔ 跑 tracert 分段定位並蒐證開單</div>
+
+<h2>第一篇：現場斷網排修終極決策樹（由外而內、優先動手順序）</h2>
+
+<div class="qa"><div class="q"><span class="badge">問1</span>到現場看到右下角網路圖示變成「一顆地球 🌐」，控制台也沒有「乙太網路（未連線）」，第一步怎麼查？</div>
+<ul>
+<li><b>若看到「螢幕＋網路線」圖示 💻（控制台顯示「網際網路」）：</b>實體層與區網已接通，直接跳到<b>【問3】</b>查 IP 與 DNS。</li>
+<li><b>若變成「一顆地球 🌐」且控制台無「乙太網路」（實體層未過電握手），依序執行：</b><br>
+1. <b>主機板搖頭測接觸：</b>低頭看主機背後網路孔燈號（正常應恆亮＋閃爍），輕搖水晶頭看燈號會不會滅掉。<span class="r">一搖就滅 ➔ 100% 網路孔接觸不良或水晶頭鬆脫。</span><br>
+2. <b>測線器與外部線路交叉比對：</b>用測線器測座位網路線兩頭燈號是否全亮，並目視確認前端設備電源燈號是否正常（借正常電腦的座位線交叉測試）。</li>
+</ul></div>
+
+<div class="qa"><div class="q"><span class="badge">問2</span>網路線和前端設備燈號都正常，但電腦還是沒有「乙太網路」，如何用指令與裝置管理員區分「硬體壞掉」還是「軟體問題」？</div>
+先下指令 <code>ipconfig /all</code> 確認實體網卡段落（如 Realtek Gaming 2.5GbE）是否消失，接著按 <code>Win + X</code> 開啟「裝置管理員 ➔ 網路介面卡」判讀：
+<table>
+<tr><th>裝置管理員狀態</th><th>故障層級判定</th><th>一線現場標準處置（答案）</th></tr>
+<tr><td>圖示右下角有「黑色向下箭頭 ↓」</td><td><span class="y">軟體設定問題</span><br>（網卡被手動停用）</td><td>對網卡按右鍵 ➔ 點「啟用裝置」，<span class="g">1 秒恢復連線</span>。</td></tr>
+<tr><td>圖示右下角有「黃色驚嘆號 ！」或假死不通</td><td><span class="y">軟體驅動異常</span><br>（晶片活著，翻譯官當掉）</td><td>1. 先試右鍵「停用裝置」等 5 秒再「啟用裝置」。<br>2. 仍異常則右鍵「解除安裝裝置」（<b>切勿勾選移除驅動軟體</b>）➔ 對上方「網路介面卡」按右鍵選「掃描硬體變更」自動重裝驅動。</td></tr>
+<tr><td>完全找不到實體網卡名稱（按掃描也無反應）</td><td><span class="r">硬體徹底壞掉</span><br>（網卡晶片燒毀／斷線）</td><td>依廠區 SOP 開單報修更換電腦或申請核准的 USB 轉 RJ45 網卡。</td></tr>
+</table></div>
+
+<div class="qa"><div class="q"><span class="badge">問3</span>控制台有看到「乙太網路」（或顯示無法辨識的網路），卻不能上網，怎麼排查是不是 DHCP 沒發到？</div>
+<ul>
+<li><b>第一步下指令檢查 IP：</b>輸入 <code>ipconfig</code>，若看到 <code>169.254.x.x</code> 就代表沒拿到正常 IP。</li>
+<li><b>現場修復與蒐證 3 連招：</b><br>
+1. <b>交叉比對旁邊電腦：</b>看同區域的其他電腦有沒有正常拿到 IP（單台異常 ➔ 鎖定這條線或牆壁資訊座；整排異常 ➔ 立即記錄資訊座編號並開工單通報）。<br>
+2. <b>拔線等 10 秒重插＋搖接頭：</b>強迫網卡重新發出 DHCP 請求，並確認燈號穩定不熄滅。<br>
+3. <b>本機指令強制重抓：</b>依序輸入 <code>ipconfig /release</code> 與 <code>ipconfig /renew</code> 重新向伺服器要 IP。</li>
+</ul></div>
+
+<div class="qa"><div class="q"><span class="badge">問4</span>已經拿到正常的公司內網 IP，卻還是不能上網或開不了網頁，一線工程師怎麼精準定位斷點並回報？</div>
+1. <b>快篩閘道與 DNS：</b>先測 <code>ping 預設閘道IP</code>（如 <code>ping 192.168.0.1</code>）確認內網大門通不通；再測 <code>ping 8.8.8.8</code> 與 <code>ping google.com</code>（若 IP 通但網址不通 ➔ DNS 異常，執行 <code>ipconfig /flushdns</code> 並檢查 DNS 設定）。<br>
+2. <b>跑路徑追蹤分段抓斷點：</b>執行 <code>tracert 8.8.8.8</code> 記錄卡住節點：<br>
+• 第 1～4 節點 <code>* * *</code> 逾時：<span class="r">斷在廠區／企業內部骨幹</span>（記錄節點 IP 開單回報）。<br>
+• 第 5～8 節點 <code>* * *</code> 逾時：<span class="y">公司內部正常，斷在國內電信業者（ISP／中華電信）外網</span>。<br>
+• 第 9 節點之後 <code>* * *</code> 逾時：斷在國際海纜或海外伺服器。<br>
+3. <b>現場查核違規私接與孔位異常：</b>檢查員工是否私自換座位插錯牆壁孔（記錄牆壁資訊座編號），或低頭檢查桌下是否私接 5 孔小 Switch、家用 Wi-Fi 分享器或誤插迴圈線材 ➔ 依廠區資安規定移除違規線材／設備後，記錄資訊座編號與現場狀況開工單回報。</div>
+
+<h2>第二篇：物理暗病、機房設備燈號判讀與廠區資安現場查核</h2>
+
+<div class="qa"><div class="q"><span class="badge">問5</span>測線器測通卻還是斷線，或進機房巡檢看到數據機／路由器亮紅燈時，一線標準處置為何？</div>
+<ul>
+<li><b>長距離線材衰減或電磁干擾：</b>簡易測線器只測直流電通斷；實際跑 1000Mbps 時若線材超過 80～100 公尺、劣質銅包鋁線或緊貼高壓電線，封包會在半路嚴重遺失導致收不到 DHCP 回應（可更換短線測試或開單報修重拉網路線）。</li>
+<li><b>機房設備燈號判讀（只看燈號、開單回報）：</b><br>
+• 數據機 Alarm / LOS <span class="r">亮紅燈</span>：代表外部光纖折斷或電信機房斷線 ➔ 立即記錄設備編號與燈號狀態，開單通報並依 SOP 聯絡電信客服報修。<br>
+• 數據機<span class="g">全綠燈</span>，但 Router 地球燈（WAN）<span class="y">亮紅／橘燈</span>：代表對外撥號失敗或路由異常 ➔ 保持現場原狀、拍照記錄燈號，立即開單通報二線工程師接手處理。</li>
+</ul></div>
+
+<div class="qa"><div class="q"><span class="badge">問6</span>在大型科技廠區（如日月光），線路與網卡都正常卻突然被斷網，一線現場要確認哪 3 件資安事項？</div>
+1. <b>確認是否更換過硬體（MAC 位址未綁定）：</b>詢問員工是否私自更換新電腦、外接 USB 網卡或擴充基座（Docking），記錄設備資產編號與 MAC 卡號開單通報。<br>
+2. <b>確認帳號與密碼狀態（802.1X / AD 驗證異常）：</b>詢問員工是否剛改完登入密碼尚未重新開機同步，或電腦太久沒開機導致網域憑證過期（協助重新開機登入測試，仍失敗則截圖錯誤訊息開單）。<br>
+3. <b>檢查違規網路共享（雙網卡隔離）：</b>檢查員工是否私自用手機連接電腦開啟「USB 網路共享」，被廠區資安系統偵測到雙網卡而<span class="r">自動鎖定</span> ➔ 立即要求拔除手機連線並開單回報。</div>
+
+<h2>第三篇：IP 衝突斷電蒐證、Proxy 排查與本機 CMD 指令總表</h2>
+
+<div class="qa"><div class="q"><span class="badge">問7</span>懷疑現場有設備寫死固定 IP 造成「IP 衝突」搶號，一線如何用指令蒐證抓出兇手？</div>
+• <b>步驟 1：</b>在正常電腦先執行 <code>ping &lt;設備IP&gt;</code>，接著輸入 <code>arp -a</code> 記錄目前抓到的 MAC 卡號。<br>
+• <b>步驟 2：</b>先把原本這台報修終端設備斷電或拔掉座位網路線，輸入 <code>arp -d *</code> 清除本機快取後，再重新 <code>ping &lt;同一個IP&gt;</code> 並打一次 <code>arp -a</code>。<br>
+• <b>步驟 3（蒐證回報）：</b>原本的設備已經斷電，卻發現同一個 IP 依然有回應且跳出另一組陌生的 MAC 卡號，就確定有不明設備在搶號 ➔ 將<b>衝突 IP、兩組 MAC 卡號及查到的設備品牌（MAC 前三碼）</b>完整寫進工單回報處理。</div>
+
+<div class="qa"><div class="q"><span class="badge">問8</span>為什麼員工「公司內部系統都能開，但外面網站全部打不開」？本機 Proxy 與省電模式如何排查？</div>
+• <b>認識大廠連外雙層架構：</b>員工電腦 ➔ Proxy 代理伺服器（負責網頁過濾、封鎖網站、防毒與內容安檢） ➔ Firewall 防火牆（負責 IP 與 Port 門禁）。若跳出公司資安攔截畫面，代表是網站遭封鎖而非斷網。<br>
+• <b>本機 Proxy 設定檢查：</b>按 <code>Win + R</code> 輸入 <code>inetcpl.cpl</code>（或從控制台進「網際網路選項」）➔ 切換到「連線」➔ 點「LAN 設定」➔ 確認「為您的 LAN 使用 Proxy 伺服器」是否符合公司標準設定（或確認公司 VPN 是否異常斷線未關閉）。<br>
+• <b>根治休眠喚醒後斷網（省電模式）：</b>在「裝置管理員」對實體網卡按右鍵「內容 ➔ 電源管理」➔ 取消勾選「允許電腦關閉這個裝置以節省電源」。</div>
+
+<div class="qa"><div class="q"><span class="badge">指令總表</span>Windows 本機 CMD 網路底層重置與日常排錯指令（以系統管理員身分執行）</div>
+<b>方法一：底層重置單行逐一執行（跑完務必重新開機）</b>
+<pre>1. netsh winsock reset
+2. netsh int ip reset
+3. ipconfig /renew</pre>
+<b>方法二：懶人一行全包指令（複製貼上一次跑完，同樣必須重新開機）</b>
+<pre>netsh winsock reset &amp; netsh int ip reset &amp; ipconfig /renew</pre>
+• <b>重抓 IP：</b><code>ipconfig /release</code> ➔ <code>ipconfig /renew</code><br>
+• <b>清 DNS 快取：</b><code>ipconfig /flushdns</code>（8.8.8.8 會通但特定網站打不開時用）<br>
+• <b>查詳細網卡與 DNS：</b><code>ipconfig /all</code> ｜ <b>查本機網路設定：</b><code>netsh int ip sh conf</code><br>
+• <b>查 MAC 對應表：</b><code>arp -a</code> ｜ <b>清 ARP 快取：</b><code>arp -d *</code> ｜ <b>測網址翻譯：</b><code>nslookup google.com</code>
+</div>
+</div></body></html>
