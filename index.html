@@ -85,6 +85,7 @@
     <span class="badge vip">🏅 國家丙級室內配線技術士</span>
     <span class="badge vip">🚚 普通大貨車駕照</span>
     <span class="badge">🌐 Cisco OSPF / VPN / VLAN / RSTP</span>
+    <span class="badge">🪟 Windows Server 2022 AD 網域管理</span>
     <span class="badge">🐧 Rocky Linux 9 (DNS / Apache / MariaDB)</span>
     <span class="badge">🔍 Wireshark 封包與 IP 衝突排障</span>
   </div>
@@ -135,6 +136,9 @@
 </div>
 <script>
   const labs = [
+    { title: "0-1. Windows Server 2022 AD 網域帳號與 OU 權限維運", desc: "於自建網域控制站（nick.local）規劃部門組織單位（IT_Dept OU），執行企業員工網域帳號派發（David Lin）、密碼複雜度原則與首次登入強制改密控管，熟悉一線 IT Helpdesk 帳號啟用／停用標準作業流程。", tags: ["Active Directory (AD)", "OU 組織與帳號管理", "IT Helpdesk 維運"], img: "WinServer2022_AD_Lab.png", pkt: "WinServer2022_AD_Lab.png" },
+    { title: "0-2. Windows Server 2022 AD DS 與 DHCP 伺服器建置", desc: "從零安裝 Active Directory 網域服務（AD DS）與 DHCP 伺服器角色並完成網域控制站升級，確保核心企業網路服務綠燈穩定運作。", tags: ["Windows Server 2022", "AD DS 網域控制站", "DHCP 服務"], img: "WinServer2022_AD_DS.png", pkt: "WinServer2022_AD_DS.png" },
+    { title: "0-3. Oracle VirtualBox 企業伺服器虛擬化架構", desc: "於本地工作站建置虛擬化測試環境，規劃 8GB RAM、3 核心處理器與 50GB 虛擬硬碟配置，獨立運行 Windows Server 2022 與 Rocky Linux 9 雙系統平台。", tags: ["Oracle VirtualBox", "虛擬化系統配置", "多系統測試環境"], img: "WinServer2022_VM.png", pkt: "WinServer2022_VM.png" },
     { title: "0. 永宏 PLC 階梯圖控制（自保持與 Timer 延遲啟動）", desc: "使用永宏 WinProladder 編寫工業控制邏輯，整合啟動/停止自保持（M0）與 0.01s 計時器（T0, PV=500），實現馬達（Y0）延遲 5 秒自動啟動與模擬監控。", tags: ["永宏 Fatek PLC", "WinProladder 階梯圖", "Timer 延遲控制"], img: "Fatek_PLC_Timer_Lab.png", pkt: "Fatek_PLC_Timer_Lab.png" },
     { title: "1. 跨國總部與分公司 Site-to-Site VPN 架構", desc: "模擬台北與高雄分公司透過 ISP 公網（ISR4331）建立安全邊界，完成公私網介面隔離、不重疊網段規劃與加密通道演練。", tags: ["Cisco ISR4331", "Site-to-Site VPN", "WAN/LAN 邊界隔離"], img: "lab/Cisco Packet Tracer練習圖片/Taipei_KHH_VPN_OK.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Taipei_KHH_VPN_OK.pkt" },
     { title: "2. 多部門 VLAN 切分與 DHCP 自動配發系統", desc: "解決企業內部廣播風暴與部門資安隔離需求，配置路由器單臂路由（Router-on-a-Stick）、Trunk 埠及各部門 DHCP 網段自動發放。", tags: ["VLAN 網段隔離", "802.1Q Trunk", "DHCP Server"], img: "lab/Cisco Packet Tracer練習圖片/Cisco_Router_DHCP_VLAN_Lab.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Cisco_Router_DHCP_VLAN_Lab.pkt" },
@@ -182,3 +186,5 @@
 </script>
 </body>
 </html>
+
+
