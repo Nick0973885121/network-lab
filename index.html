@@ -86,7 +86,7 @@
     <span class="badge vip">🚚 普通大貨車駕照</span>
     <span class="badge">🌐 Cisco OSPF / VPN / VLAN / RSTP</span>
     <span class="badge">🪟 Windows Server 2022 AD 網域管理</span>
-    <span class="badge">🐧 Rocky Linux 9 (DNS / Apache / MariaDB)</span>
+    <span class="badge">🐧 Rocky Linux 9 (DNS / Apache / MariaDB / Squid Proxy)</span>
     <span class="badge">🔍 Wireshark 封包與 IP 衝突排障</span>
   </div>
 </section><div class="container">
@@ -123,6 +123,9 @@
     <div>Kaohsiung-Core-RTR# show ip ospf neighbor</div>
     <div style="color:#94a3b8;">Neighbor ID &nbsp;&nbsp;&nbsp;&nbsp;Pri &nbsp;&nbsp;State &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dead Time &nbsp;&nbsp;Address &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Interface</div>
     <div>10.255.255.2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;&nbsp;FULL/ &nbsp;- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00:00:34 &nbsp;&nbsp;&nbsp;172.16.10.2 &nbsp;&nbsp;&nbsp;&nbsp;Serial0/1/0</div>
+    <br>
+    <div>[root@rocky9-srv ~]# squid -k parse | grep "block_sites"</div>
+    <div style="color:#94a3b8;">2026/12/27 15:49:33| Processing: acl block_sites dstdomain .facebook.com &nbsp;|&nbsp; http_access deny block_sites</div>
   </div>
   <h2 class="sec-title reveal">廠區第一線工程師：現場斷網排修完全手冊（SOP 決策樹）</h2>
   <p class="sec-desc reveal">親手整理「只查不改、照規回報」一線實戰指南：涵蓋實體層搖頭測接觸、169.254 DHCP 排查、tracert 分段定位與科技廠資安查核</p>
@@ -151,6 +154,8 @@
     { title: "0-2. Windows Server 2022 AD DS 與 DHCP 伺服器建置", desc: "從零安裝 Active Directory 網域服務（AD DS）與 DHCP 伺服器角色並完成網域控制站升級，確保核心企業網路服務綠燈穩定運作。", tags: ["Windows Server 2022", "AD DS 網域控制站", "DHCP 服務"], img: "WinServer2022_AD_DS.png", pkt: "WinServer2022_AD_DS.png" },
     { title: "0-3. Oracle VirtualBox 企業伺服器虛擬化架構", desc: "於本地工作站建置虛擬化測試環境，規劃 8GB RAM、3 核心處理器與 50GB 虛擬硬碟配置，獨立運行 Windows Server 2022 與 Rocky Linux 9 雙系統平台。", tags: ["Oracle VirtualBox", "虛擬化系統配置", "多系統測試環境"], img: "WinServer2022_VM.png", pkt: "WinServer2022_VM.png" },
     { title: "0-4. Rocky Linux 9 企業級 ERP 系統獨立建置與權限維運", desc: "於 VirtualBox 虛擬化環境獨立部署 Rocky Linux 9 伺服器，整合 Apache、PHP 與 MariaDB 資料庫，完成 Dolibarr 20.0.2 繁體中文 ERP/CRM 系統建置、SELinux 安全標籤配置、防火牆規則放行、install.lock 資安鎖定及多部門使用者群組權限控管。", tags: ["Rocky Linux 9", "MariaDB / SQL", "Dolibarr ERP", "Apache / SELinux"], img: "Rocky9_ERP_Lab.png", pkt: "Rocky9_ERP_Lab.png" },
+    { title: "0-5. Rocky Linux 9 Squid Proxy 與 Webmin 圖形管理建置", desc: "於 Rocky Linux 9 部署企業級 Squid Proxy 代理伺服器，整合 Webmin 繁體中文網頁管理後台，配置防火牆放行（3128/10000 埠）與存取控制清單（ACL），將黑名單（block_sites）置於規則首位實現優先過濾。", tags: ["Rocky Linux 9", "Squid Proxy", "Webmin 網頁管理", "ACL 存取控制"], img: "Rocky9_Proxy_Webmin.png", pkt: "Rocky9_Proxy_Webmin.png" },
+    { title: "0-6. 企業網頁過濾實機驗證（Proxy 網站黑名單攔截測試）", desc: "將客戶端區域網路（LAN）流量導向自建 Proxy 伺服器（192.168.0.80:3128），驗證內部系統與一般網頁正常放行，同時精準攔截黑名單目標網站（.facebook.com）並觸發 ERR_TUNNEL_CONNECTION_FAILED 資安阻擋機制。", tags: ["網路安全過濾", "LAN Proxy 分流", "黑名單攔截實測", "資安政策驗證"], img: "Rocky9_Proxy_Block_Test.png", pkt: "Rocky9_Proxy_Block_Test.png" },
     { title: "0. 永宏 PLC 階梯圖控制（自保持與 Timer 延遲啟動）", desc: "使用永宏 WinProladder 編寫工業控制邏輯，整合啟動/停止自保持（M0）與 0.01s 計時器（T0, PV=500），實現馬達（Y0）延遲 5 秒自動啟動與模擬監控。", tags: ["永宏 Fatek PLC", "WinProladder 階梯圖", "Timer 延遲控制"], img: "Fatek_PLC_Timer_Lab.png", pkt: "Fatek_PLC_Timer_Lab.png" },
     { title: "1. 跨國總部與分公司 Site-to-Site VPN 架構", desc: "模擬台北與高雄分公司透過 ISP 公網（ISR4331）建立安全邊界，完成公私網介面隔離、不重疊網段規劃與加密通道演練。", tags: ["Cisco ISR4331", "Site-to-Site VPN", "WAN/LAN 邊界隔離"], img: "lab/Cisco Packet Tracer練習圖片/Taipei_KHH_VPN_OK.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Taipei_KHH_VPN_OK.pkt" },
     { title: "2. 多部門 VLAN 切分與 DHCP 自動配發系統", desc: "解決企業內部廣播風暴與部門資安隔離需求，配置路由器單臂路由（Router-on-a-Stick）、Trunk 埠及各部門 DHCP 網段自動發放。", tags: ["VLAN 網段隔離", "802.1Q Trunk", "DHCP Server"], img: "lab/Cisco Packet Tracer練習圖片/Cisco_Router_DHCP_VLAN_Lab.png", pkt: "lab/Cisco Packet Tracer練習儲存品/Cisco_Router_DHCP_VLAN_Lab.pkt" },
@@ -198,6 +203,7 @@
 </script>
 </body>
 </html>
+
 
 
 
