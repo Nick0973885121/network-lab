@@ -88,6 +88,7 @@
     <span class="badge">🪟 Windows Server 2022 AD 網域管理</span>
     <span class="badge">🐧 Rocky Linux 9 (DNS / Apache / MariaDB / Squid Proxy)</span>
     <span class="badge">🔍 Wireshark 封包與 IP 衝突排障</span>
+      <span class="badge">🛡️ Cockpit 圖形防火牆 / WireGuard VPN</span>
   </div>
 </section><div class="container">
   <h2 class="sec-title reveal">一線工程與資訊工務實戰歷練</h2>
@@ -126,6 +127,10 @@
     <br>
     <div>[root@rocky9-srv ~]# squid -k parse | grep "block_sites"</div>
     <div style="color:#94a3b8;">2026/12/27 15:49:33| Processing: acl block_sites dstdomain .facebook.com &nbsp;|&nbsp; http_access deny block_sites</div>
+    <br>
+    <div>[root@rocky9-srv ~]# wg show &amp;&amp; firewall-cmd --list-all</div>
+    <div style="color:#94a3b8;">interface: wg0 (UDP 51820) &nbsp;|&nbsp; peer: 10.10.10.2/32 &nbsp;|&nbsp; latest handshake: active &nbsp;|&nbsp; masquerade: yes</div>
+    <div style="color:#94a3b8;">rich rules: rule family="ipv4" source address="192.168.0.19" service name="ssh" accept</div>
   </div>
   <h2 class="sec-title reveal">廠區第一線工程師：現場斷網排修完全手冊（SOP 決策樹）</h2>
   <p class="sec-desc reveal">親手整理「只查不改、照規回報」一線實戰指南：涵蓋實體層搖頭測接觸、169.254 DHCP 排查、tracert 分段定位與科技廠資安查核</p>
@@ -150,6 +155,9 @@
 </div>
 <script>
   const labs = [
+    { title: "0-7. Rocky Linux 9 Cockpit 圖形化防火牆與來源白名單", desc: "啟用 Cockpit（Port 9090）企業網頁管理控制台並落實最小權限原則（停用 root 直接登入）；透過 Web GUI 與 Firewalld 配置精準服務放行（HTTP/HTTPS、DNS、Squid 3128），並設定 Rich Rules 限制僅允許管理端 IP（192.168.0.19）連入 SSH。", tags: ["Cockpit Web GUI", "Firewalld 防火牆", "SSH IP 白名單", "最小權限原則"], img: "Rocky9_Cockpit_Firewall.png", pkt: "Rocky9_Cockpit_Firewall.png" },
+    { title: "0-8. 次世代 WireGuard 企業加密 VPN 伺服器建置", desc: "於 Rocky Linux 9 部署 WireGuard VPN（wg0），配置 Curve25519 非對稱公私鑰認證與 /32 主機路由鎖定，開啟 Linux 核心 IPv4 封包轉發及防火牆 NAT 偽裝（Masquerade），打通企業安全遠端存取通道。", tags: ["WireGuard VPN", "Curve25519 加密", "NAT Masquerade", "Linux 路由轉發"], img: "Rocky9_WireGuard_CLI.png", pkt: "Rocky9_WireGuard_CLI.png" },
+    { title: "0-9. 跨平台 VPN 加密隧道連通實測（Windows Client）", desc: "於 Windows 工作站部署 WireGuard 客戶端並匯入授權金鑰設定檔，成功與 Rocky Linux 9 伺服器（UDP 51820）完成非對稱金鑰交握（Handshake）與加密封包雙向傳輸驗證。", tags: ["跨平台 VPN 連線", "加密交握驗證", "遠端安全存取", "網路安全維運"], img: "Rocky9_WireGuard_Client.png", pkt: "Rocky9_WireGuard_Client.png" },
     { title: "0-1. Windows Server 2022 AD 網域帳號與 OU 權限維運", desc: "於自建網域控制站（nick.local）規劃部門組織單位（IT_Dept OU），執行企業員工網域帳號派發（David Lin）、密碼複雜度原則與首次登入強制改密控管，熟悉一線 IT Helpdesk 帳號啟用／停用標準作業流程。", tags: ["Active Directory (AD)", "OU 組織與帳號管理", "IT Helpdesk 維運"], img: "WinServer2022_AD_Lab.png", pkt: "WinServer2022_AD_Lab.png" },
     { title: "0-2. Windows Server 2022 AD DS 與 DHCP 伺服器建置", desc: "從零安裝 Active Directory 網域服務（AD DS）與 DHCP 伺服器角色並完成網域控制站升級，確保核心企業網路服務綠燈穩定運作。", tags: ["Windows Server 2022", "AD DS 網域控制站", "DHCP 服務"], img: "WinServer2022_AD_DS.png", pkt: "WinServer2022_AD_DS.png" },
     { title: "0-3. Oracle VirtualBox 企業伺服器虛擬化架構", desc: "於本地工作站建置虛擬化測試環境，規劃 8GB RAM、3 核心處理器與 50GB 虛擬硬碟配置，獨立運行 Windows Server 2022 與 Rocky Linux 9 雙系統平台。", tags: ["Oracle VirtualBox", "虛擬化系統配置", "多系統測試環境"], img: "WinServer2022_VM.png", pkt: "WinServer2022_VM.png" },
@@ -203,6 +211,7 @@
 </script>
 </body>
 </html>
+
 
 
 
