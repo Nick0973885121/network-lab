@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -155,6 +155,10 @@
 </div>
 <script>
   const labs = [
+    { title: "0-10. 電腦硬體拆裝工具與主機檢修前置", desc: "備妥電動起子、絕緣手工具與工作照明，進行桌機機殼拆卸與背面 I/O 連接埠（電源、PS/2、USB、DisplayPort、音效介面）實體層檢查。", tags: ["硬體裝修", "實體層檢修", "I/O 介面排查"], img: "Win11_Hardware_Tools.png", pkt: "Win11_Hardware_Tools.png" },
+    { title: "0-11. 機殼內部主機板、M.2 SSD 與 PSU 配置檢查", desc: "開蓋檢視主機板電容、CPU 散熱器風扇積塵、M.2 固態硬碟插槽、350W 電源供應器（PSU）與機殼內部排線理線狀態。", tags: ["主機板檢修", "M.2 SSD", "PSU 供電確認"], img: "Win11_Case_Internal.png", pkt: "Win11_Case_Internal.png" },
+    { title: "0-12. 電腦硬體裝修｜核心零組件架構配置", desc: "完整盤點並標註機殼內六大核心組件：主機板、CPU 散熱器、記憶體（RAM）、SATA 固態硬碟、機殼後風扇與電源供應器配置。", tags: ["電腦硬體裝修", "SATA SSD", "硬體架構盤點"], img: "Win11_Hardware_Labeled.png", pkt: "Win11_Hardware_Labeled.png" },
+    { title: "0-13. ASUS UEFI BIOS 韌體設定與 Win11 系統重灌", desc: "進入 ASUS UEFI BIOS Advanced Mode 確認 CPU 溫度、記憶體頻率、NVMe/SATA 儲存裝置識別與開機順序，完成 Windows 11 全新系統安裝與磁碟分割。", tags: ["Windows 11", "UEFI BIOS", "系統重灌與分割"], img: "Win11_UEFI_BIOS.png", pkt: "Win11_UEFI_BIOS.png" },
     { title: "0-7. Rocky Linux 9 Cockpit 圖形化防火牆與來源白名單", desc: "啟用 Cockpit（Port 9090）企業網頁管理控制台並落實最小權限原則（停用 root 直接登入）；透過 Web GUI 與 Firewalld 配置精準服務放行（HTTP/HTTPS、DNS、Squid 3128），並設定 Rich Rules 限制僅允許管理端 IP（192.168.0.19）連入 SSH。", tags: ["Cockpit Web GUI", "Firewalld 防火牆", "SSH IP 白名單", "最小權限原則"], img: "Rocky9_Cockpit_Firewall.png", pkt: "Rocky9_Cockpit_Firewall.png" },
     { title: "0-8. 次世代 WireGuard 企業加密 VPN 伺服器建置", desc: "於 Rocky Linux 9 部署 WireGuard VPN（wg0），配置 Curve25519 非對稱公私鑰認證與 /32 主機路由鎖定，開啟 Linux 核心 IPv4 封包轉發及防火牆 NAT 偽裝（Masquerade），打通企業安全遠端存取通道。", tags: ["WireGuard VPN", "Curve25519 加密", "NAT Masquerade", "Linux 路由轉發"], img: "Rocky9_WireGuard_CLI.png", pkt: "Rocky9_WireGuard_CLI.png" },
     { title: "0-9. 跨平台 VPN 加密隧道連通實測（Windows Client）", desc: "於 Windows 工作站部署 WireGuard 客戶端並匯入授權金鑰設定檔，成功與 Rocky Linux 9 伺服器（UDP 51820）完成非對稱金鑰交握（Handshake）與加密封包雙向傳輸驗證。", tags: ["跨平台 VPN 連線", "加密交握驗證", "遠端安全存取", "網路安全維運"], img: "Rocky9_WireGuard_Client.png", pkt: "Rocky9_WireGuard_Client.png" },
